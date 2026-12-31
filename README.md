@@ -17,7 +17,7 @@ is set to reduce motion.
 
 Games opens a menu with **States and Capitals**, **Practices**, and
 **Drag and Drop**. The first two start a 10-question quiz with answer feedback.
-Use **Back** to return to the welcome screen.
+Use **Back** to return from a game to the Games menu.
 
 Practices shows a hint below each question's controls: the capital's first
 letter and letter count, excluding spaces. Hints update for every question
