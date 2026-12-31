@@ -8,4 +8,5 @@
 - Make only requested changes and keep existing features working.
 - Test changes in the browser before saying they work.
 - Commit every finished update.
+- After each commit, sync with the remote using `git pull --rebase`, then push.
 - After committing, say whether the changes have been pushed to the remote.
