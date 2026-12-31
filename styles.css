@@ -41,16 +41,12 @@ input {
 }
 
 .brand-mark {
-  display: grid;
-  width: 54px;
-  height: 54px;
-  place-items: center;
+  display: block;
+  width: 128px;
+  height: 128px;
+  flex: 0 0 128px;
+  object-fit: contain;
   border-radius: 16px;
-  background: #ef7a57;
-  color: white;
-  font-size: 17px;
-  font-weight: 800;
-  box-shadow: 0 8px 20px rgba(239, 122, 87, 0.22);
 }
 
 .brand h1,

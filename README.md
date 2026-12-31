@@ -2,6 +2,11 @@
 
 A simple states-and-capitals quiz for learning 50 state capitals.
 
+The GeoQuiz logo has a white circular head with two solid eyes and a smile.
+The bottom half of the head is outside the image frame. Earth sits on top,
+with the GeoQuiz name above it.
+It appears in the header and as the app icon.
+
 The welcome screen offers Games and Learning, with a spinning Earth and
 "Learn about the world" underneath. The Earth stays still when your device
 is set to reduce motion.
