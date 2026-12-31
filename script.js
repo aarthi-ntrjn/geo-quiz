@@ -19,8 +19,14 @@ const statesAndCapitals = [
 ];
 
 const questionsPerQuiz = 10;
+const welcomeElement = document.querySelector("#welcome");
+const learningElement = document.querySelector("#learning");
 const quizElement = document.querySelector("#quiz");
 const resultsElement = document.querySelector("#results");
+const gamesButton = document.querySelector("#games-button");
+const learningButton = document.querySelector("#learning-button");
+const capitalSearch = document.querySelector("#capital-search");
+const capitalList = document.querySelector("#capital-list");
 const questionNumberElement = document.querySelector("#question-number");
 const scoreElement = document.querySelector("#score");
 const progressElement = document.querySelector("#progress");
@@ -53,9 +59,51 @@ function startQuiz() {
   questionIndex = 0;
   score = 0;
 
+  welcomeElement.hidden = true;
+  learningElement.hidden = true;
   resultsElement.hidden = true;
   quizElement.hidden = false;
   showQuestion();
+}
+
+function showHome() {
+  welcomeElement.hidden = false;
+  learningElement.hidden = true;
+  quizElement.hidden = true;
+  resultsElement.hidden = true;
+  document.querySelector(".brand").scrollIntoView?.({ block: "start" });
+}
+
+function renderLearning(query = "") {
+  const normalizedQuery = query.trim().toLowerCase();
+  const matches = statesAndCapitals.filter(([state, capital]) =>
+    `${state} ${capital}`.toLowerCase().includes(normalizedQuery)
+  );
+
+  capitalList.replaceChildren();
+  for (const [state, capital] of matches) {
+    const card = document.createElement("div");
+    card.className = "capital-card";
+
+    const stateName = document.createElement("strong");
+    stateName.textContent = state;
+
+    const capitalName = document.createElement("span");
+    capitalName.textContent = capital;
+
+    card.append(stateName, capitalName);
+    capitalList.append(card);
+  }
+}
+
+function showLearning() {
+  welcomeElement.hidden = true;
+  learningElement.hidden = false;
+  quizElement.hidden = true;
+  resultsElement.hidden = true;
+  capitalSearch.value = "";
+  renderLearning();
+  capitalSearch.focus();
 }
 
 function getChoices(correctCapital) {
@@ -158,5 +206,11 @@ nextButton.addEventListener("click", () => {
 });
 
 restartButton.addEventListener("click", startQuiz);
+gamesButton.addEventListener("click", startQuiz);
+learningButton.addEventListener("click", showLearning);
+capitalSearch.addEventListener("input", () => renderLearning(capitalSearch.value));
+document.querySelectorAll("[data-home]").forEach((button) => {
+  button.addEventListener("click", showHome);
+});
 
-startQuiz();
+showHome();

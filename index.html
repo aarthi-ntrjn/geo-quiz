@@ -22,7 +22,47 @@
         </div>
       </header>
 
-      <section id="quiz" class="card" aria-live="polite">
+      <section id="welcome" class="card welcome">
+        <p class="eyebrow">State capitals</p>
+        <h2>Welcome to GeoQuiz</h2>
+        <p class="welcome-message">Choose how you would like to explore.</p>
+        <div class="mode-options">
+          <button id="games-button" class="mode-button" type="button">
+            <span class="mode-icon" aria-hidden="true">G</span>
+            <span>
+              <strong>Games</strong>
+              <small>Play a 10-question quiz</small>
+            </span>
+          </button>
+          <button id="learning-button" class="mode-button" type="button">
+            <span class="mode-icon learning-icon" aria-hidden="true">L</span>
+            <span>
+              <strong>Learning</strong>
+              <small>Explore all 50 state capitals</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section id="learning" class="card learning" aria-live="polite" hidden>
+        <div class="learning-heading">
+          <div>
+            <p class="eyebrow">Study mode</p>
+            <h2>State capitals</h2>
+          </div>
+          <button class="back-button" type="button" data-home>
+            Back
+          </button>
+        </div>
+        <label class="search-label" for="capital-search">
+          Search states or capitals
+        </label>
+        <input id="capital-search" class="capital-search" type="search"
+          placeholder="Try Alaska or Juneau" autocomplete="off" />
+        <div id="capital-list" class="capital-list"></div>
+      </section>
+
+      <section id="quiz" class="card" aria-live="polite" hidden>
         <div class="quiz-top">
           <p id="question-number" class="question-number">Question 1 of 10</p>
           <p id="score" class="score">Score: 0</p>
@@ -45,9 +85,14 @@
         <h2 id="results-title">Great exploring!</h2>
         <p id="final-score" class="final-score"></p>
         <p id="results-message" class="results-message"></p>
-        <button id="restart-button" class="next-button" type="button">
-          Play again
-        </button>
+        <div class="results-actions">
+          <button id="restart-button" class="next-button" type="button">
+            Play again
+          </button>
+          <button class="back-button" type="button" data-home>
+            Back to home
+          </button>
+        </div>
       </section>
     </main>
 
