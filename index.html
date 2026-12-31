@@ -71,7 +71,42 @@
               <small>Practice with a quiz round</small>
             </span>
           </button>
+          <button id="drag-drop-button" class="mode-button" type="button">
+            <span class="mode-icon" aria-hidden="true">D</span>
+            <span>
+              <strong>Drag and Drop</strong>
+              <small>Match states and capitals on a map</small>
+            </span>
+          </button>
         </div>
+      </section>
+
+      <section id="drag-drop" class="card" hidden>
+        <div class="learning-heading">
+          <div>
+            <p class="eyebrow">Map game</p>
+            <h2 id="drag-drop-title" tabindex="-1">Drag and Drop</h2>
+          </div>
+          <button id="drag-drop-back" class="back-button" type="button">Back</button>
+        </div>
+        <p id="drag-drop-instructions" class="learning-hint">
+          Match the five numbered locations. Drag a state to its spot first,
+          then drag its capital to the same spot. You can also select a card
+          and tap a numbered spot.
+        </p>
+        <p id="drag-drop-progress" class="score">Completed: 0 of 5</p>
+        <svg id="state-map" class="state-map" viewBox="0 0 975 610"
+          role="group" aria-label="U.S. state map with five numbered locations"></svg>
+        <div id="map-locations" class="map-locations"
+          aria-label="Numbered map locations"></div>
+        <p id="drag-drop-feedback" class="feedback" role="status"></p>
+        <h3>States</h3>
+        <div id="state-cards" class="drag-cards" aria-label="State cards"></div>
+        <h3>Capitals</h3>
+        <div id="capital-cards" class="drag-cards" aria-label="Capital cards"></div>
+        <button id="drag-drop-restart" class="next-button" type="button" hidden>
+          Play again
+        </button>
       </section>
 
       <section id="learning" class="card learning" hidden>
@@ -135,6 +170,8 @@
       </section>
     </main>
 
+    <script src="states-map.js"></script>
     <script src="script.js"></script>
+    <script src="drag-drop.js"></script>
   </body>
 </html>

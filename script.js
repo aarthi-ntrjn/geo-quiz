@@ -24,6 +24,7 @@ const gamesElement = document.querySelector("#games");
 const learningElement = document.querySelector("#learning");
 const quizElement = document.querySelector("#quiz");
 const resultsElement = document.querySelector("#results");
+const dragDropElement = document.querySelector("#drag-drop");
 const gamesButton = document.querySelector("#games-button");
 const statesCapitalsButton = document.querySelector("#states-capitals-button");
 const practicesButton = document.querySelector("#practices-button");
@@ -65,6 +66,7 @@ function startQuiz() {
   score = 0;
 
   welcomeElement.hidden = true;
+  dragDropElement.hidden = true;
   gamesElement.hidden = true;
   learningElement.hidden = true;
   resultsElement.hidden = true;
@@ -74,6 +76,7 @@ function startQuiz() {
 
 function showHome() {
   welcomeElement.hidden = false;
+  dragDropElement.hidden = true;
   gamesElement.hidden = true;
   learningElement.hidden = true;
   quizElement.hidden = true;
@@ -83,6 +86,7 @@ function showHome() {
 
 function showGames() {
   welcomeElement.hidden = true;
+  dragDropElement.hidden = true;
   gamesElement.hidden = false;
   learningElement.hidden = true;
   quizElement.hidden = true;
@@ -161,6 +165,7 @@ function updateExplanation() {
 
 function showLearning() {
   welcomeElement.hidden = true;
+  dragDropElement.hidden = true;
   gamesElement.hidden = true;
   learningElement.hidden = false;
   quizElement.hidden = true;

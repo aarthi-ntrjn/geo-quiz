@@ -427,6 +427,127 @@ input {
   margin: 0;
 }
 
+.state-map {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+  border-radius: 14px;
+  background: #f4f7fb;
+}
+
+.map-state {
+  fill: #e4eaf2;
+  stroke: white;
+  stroke-width: 1.5;
+}
+
+.map-state.round-state {
+  fill: #c7eaf0;
+  cursor: pointer;
+}
+
+.map-state.complete {
+  fill: #bce7cd;
+}
+
+.map-marker {
+  cursor: pointer;
+}
+
+.map-marker circle {
+  fill: #17233b;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.map-marker text {
+  fill: white;
+  font-size: 20px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.map-marker.complete circle {
+  fill: #217b48;
+}
+
+.map-marker:focus circle {
+  stroke: #ef7a57;
+  stroke-width: 5;
+}
+
+.map-locations,
+.drag-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-location,
+.drag-card {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid #dde5ef;
+  border-radius: 12px;
+  background: white;
+  color: #17233b;
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.map-location {
+  flex: 1 1 180px;
+}
+
+.drag-card {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.drag-preview {
+  position: fixed;
+  z-index: 10;
+  padding: 10px 14px;
+  border: 2px solid #ef7a57;
+  border-radius: 12px;
+  background: #fff4ee;
+  color: #17233b;
+  font-weight: 700;
+  max-width: calc(100vw - 16px);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.drag-card[aria-pressed="true"] {
+  border-color: #ef7a57;
+  background: #fff4ee;
+}
+
+.drag-card:disabled,
+.map-location.complete {
+  border-color: #43a66f;
+  background: #eaf8f0;
+  color: #217b48;
+  cursor: default;
+}
+
+#drag-drop h2 {
+  margin: 4px 0 8px;
+  font-size: clamp(28px, 6vw, 40px);
+  letter-spacing: -0.035em;
+}
+
+#drag-drop .feedback {
+  line-height: 1.4;
+}
+
+#drag-drop-restart {
+  margin-top: 20px;
+}
+
 @media (max-width: 560px) {
   .app-shell {
     width: min(100% - 20px, 680px);
