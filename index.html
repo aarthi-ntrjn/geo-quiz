@@ -15,6 +15,12 @@
   </head>
   <body>
     <main class="app-shell">
+      <nav class="page-navigation" aria-label="Page navigation">
+        <button id="back-button" class="back-button" type="button" disabled>
+          Back
+        </button>
+        <button class="back-button" type="button" data-home>Home</button>
+      </nav>
       <section id="welcome" class="card welcome">
         <p class="eyebrow">State capitals</p>
         <div class="welcome-heading">
@@ -52,9 +58,6 @@
             <p class="eyebrow">Choose your activity</p>
             <h2 id="games-title" tabindex="-1">Games</h2>
           </div>
-          <button class="back-button" type="button" data-home>
-            Back
-          </button>
         </div>
         <div class="mode-options">
           <button id="states-capitals-button" class="mode-button" type="button">
@@ -87,7 +90,6 @@
             <p class="eyebrow">Map game</p>
             <h2 id="drag-drop-title" tabindex="-1">Drag and Drop</h2>
           </div>
-          <button id="drag-drop-back" class="back-button" type="button">Back</button>
         </div>
         <p id="drag-drop-instructions" class="learning-hint">
           Match the five numbered locations. Drag a state to its spot first,
@@ -115,9 +117,6 @@
             <p class="eyebrow">Study mode</p>
             <h2>Learning</h2>
           </div>
-          <button class="back-button" type="button" data-home>
-            Back
-          </button>
         </div>
         <form id="learning-form">
           <label class="search-label" for="learning-topic">
@@ -163,9 +162,6 @@
         <div class="results-actions">
           <button id="restart-button" class="next-button" type="button">
             Play again
-          </button>
-          <button class="back-button" type="button" data-home>
-            Back to home
           </button>
         </div>
       </section>

@@ -33,6 +33,25 @@ input {
   padding: 48px 0;
 }
 
+.page-navigation {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #f4f7fb;
+}
+
+.back-button:disabled {
+  color: #60708d;
+  cursor: default;
+  opacity: 0.6;
+}
+
 .brand-mark {
   display: block;
   width: 96px;

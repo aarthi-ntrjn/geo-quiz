@@ -249,6 +249,7 @@ function renderMapCards(container, kind) {
 }
 
 function startDragDrop() {
+  backButton.disabled = false;
   resetDragDrop();
   mapRound = shuffle(statesAndCapitals).slice(0, 5)
     .map(([state, capital]) => ({ state, capital, stage: 0 }));
@@ -265,7 +266,6 @@ function startDragDrop() {
 }
 
 document.querySelector("#drag-drop-button").addEventListener("click", startDragDrop);
-document.querySelector("#drag-drop-back").addEventListener("click", showGames);
 dragDropRestart.addEventListener("click", startDragDrop);
 dragDropElement.addEventListener("game-exit", resetDragDrop);
 window.addEventListener("blur", clearMapDrag);

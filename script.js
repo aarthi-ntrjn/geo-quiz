@@ -45,6 +45,7 @@ const finalScoreElement = document.querySelector("#final-score");
 const resultsTitleElement = document.querySelector("#results-title");
 const resultsMessageElement = document.querySelector("#results-message");
 const practiceHint = document.querySelector("#practice-hint");
+const backButton = document.querySelector("#back-button");
 
 let questions = [];
 let questionIndex = 0;
@@ -68,6 +69,7 @@ function hideDragDrop() {
 }
 
 function startQuiz(practice = false) {
+  backButton.disabled = false;
   practiceMode = practice;
   questions = shuffle(statesAndCapitals).slice(0, questionsPerQuiz);
   questionIndex = 0;
@@ -83,16 +85,18 @@ function startQuiz(practice = false) {
 }
 
 function showHome() {
+  backButton.disabled = true;
   welcomeElement.hidden = false;
   hideDragDrop();
   gamesElement.hidden = true;
   learningElement.hidden = true;
   quizElement.hidden = true;
   resultsElement.hidden = true;
-  welcomeElement.scrollIntoView({ block: "start" });
+  document.querySelector("main").scrollIntoView({ block: "start" });
 }
 
 function showGames() {
+  backButton.disabled = false;
   welcomeElement.hidden = true;
   hideDragDrop();
   gamesElement.hidden = false;
@@ -172,6 +176,7 @@ function updateExplanation() {
 }
 
 function showLearning() {
+  backButton.disabled = false;
   welcomeElement.hidden = true;
   hideDragDrop();
   gamesElement.hidden = true;
@@ -253,6 +258,7 @@ function chooseAnswer(selectedButton, chosenCapital, correctCapital) {
 }
 
 function showResults() {
+  backButton.disabled = false;
   quizElement.hidden = true;
   resultsElement.hidden = false;
   finalScoreElement.textContent = `${score} / ${questionsPerQuiz}`;
@@ -304,6 +310,17 @@ learningForm.addEventListener("submit", (event) => {
 });
 document.querySelectorAll("[data-home]").forEach((button) => {
   button.addEventListener("click", showHome);
+});
+backButton.addEventListener("click", () => {
+  if (!resultsElement.hidden) {
+    resultsElement.hidden = true;
+    quizElement.hidden = false;
+    nextButton.focus();
+  } else if (!quizElement.hidden || !dragDropElement.hidden) {
+    showGames();
+  } else {
+    showHome();
+  }
 });
 
 showHome();

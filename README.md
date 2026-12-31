@@ -7,6 +7,11 @@ The bottom half of the head is outside the image frame. Earth sits on top,
 with the GeoQuiz name above it.
 It appears just before "Welcome to GeoQuiz" and as the app icon.
 
+Every screen has **Back** and **Home** buttons. Home returns to the welcome
+screen. Back returns from a game to Games, from Games or Learning to the
+welcome screen, and from results to the completed quiz. Back is disabled on
+the welcome screen because there is no earlier screen.
+
 The welcome screen offers Games and Learning, with a spinning Earth and
 "Learn about the world" underneath. The Earth stays still when your device
 is set to reduce motion.
