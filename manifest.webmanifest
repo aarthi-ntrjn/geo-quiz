@@ -1,0 +1,18 @@
+{
+  "name": "GeoQuiz",
+  "short_name": "GeoQuiz",
+  "description": "Learn the capitals of all 50 U.S. states.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fb",
+  "theme_color": "#17233b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17233b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="GeoQuiz" />
+    <title>GeoQuiz</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">GQ</div>
+        <div>
+          <p class="eyebrow">State capitals</p>
+          <h1>GeoQuiz</h1>
+        </div>
+      </header>
+
+      <section id="quiz" class="card" aria-live="polite">
+        <div class="quiz-top">
+          <p id="question-number" class="question-number">Question 1 of 10</p>
+          <p id="score" class="score">Score: 0</p>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress" class="progress-bar"></div>
+        </div>
+
+        <h2 id="question">What is the capital of Alabama?</h2>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <button id="next-button" class="next-button" type="button" hidden>
+          Next question
+        </button>
+      </section>
+
+      <section id="results" class="card results" hidden>
+        <p class="eyebrow">Quiz complete</p>
+        <h2 id="results-title">Great exploring!</h2>
+        <p id="final-score" class="final-score"></p>
+        <p id="results-message" class="results-message"></p>
+        <button id="restart-button" class="next-button" type="button">
+          Play again
+        </button>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

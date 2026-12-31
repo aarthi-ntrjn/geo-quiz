@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#17233b"/>
+  <circle cx="256" cy="256" r="168" fill="#49b1c2"/>
+  <path d="M256 128c-70 0-128 57-128 128 0 81 128 160 128 160s128-79 128-160c0-71-58-128-128-128zm0 176a48 48 0 1 1 0-96 48 48 0 0 1 0 96z" fill="#ffffff"/>
+  <text x="256" y="285" text-anchor="middle" fill="#ef7a57" font-family="Arial, sans-serif" font-size="72" font-weight="800">GQ</text>
+</svg>
