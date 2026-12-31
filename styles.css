@@ -160,6 +160,42 @@ input {
   background: #49b1c2;
 }
 
+.world-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #f4f7fb;
+}
+
+.world-intro p {
+  margin: 0;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.earth-image {
+  display: block;
+  flex: 0 0 96px;
+  animation: earth-spin 24s linear infinite;
+}
+
+@keyframes earth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .earth-image {
+    animation: none;
+  }
+}
+
 .learning-heading {
   display: flex;
   justify-content: space-between;

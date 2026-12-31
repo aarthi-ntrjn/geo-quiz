@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="globe">
+      <circle cx="100" cy="100" r="94"/>
+    </clipPath>
+    <radialGradient id="ocean" cx="35%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#70d7ee"/>
+      <stop offset="1" stop-color="#2377b8"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="35%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".2"/>
+      <stop offset=".65" stop-color="#17233b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#17233b" stop-opacity=".3"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="94" fill="url(#ocean)"/>
+  <g clip-path="url(#globe)">
+    <g fill="#76c87d">
+      <path d="M12 47 33 26 59 20 76 35 73 47 86 54 76 69 63 72 55 88 44 92 43 105 32 98 27 78 15 74Z"/>
+      <path d="M45 101 63 108 77 128 72 149 61 162 53 184 43 172 44 151 35 130 36 112Z"/>
+      <path d="M87 14 105 11 113 24 102 38 88 34Z"/>
+      <path d="M108 53 119 38 144 29 163 37 187 39 198 58 191 81 174 85 157 75 146 91 135 77 124 79 116 66Z"/>
+      <path d="M115 80 136 82 147 100 137 126 126 145 114 132 111 112 99 101 102 87Z"/>
+      <path d="M158 133 181 128 195 145 185 161 161 162 151 150Z"/>
+      <path d="M76 187 99 181 128 185 150 194 60 201Z"/>
+    </g>
+    <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2">
+      <ellipse cx="100" cy="100" rx="48" ry="94"/>
+      <path d="M6 100H194M17 56Q100 76 183 56M17 144Q100 124 183 144"/>
+    </g>
+  </g>
+  <circle cx="100" cy="100" r="94" fill="url(#shade)"/>
+</svg>

@@ -2,6 +2,10 @@
 
 A simple states-and-capitals quiz for learning 50 state capitals.
 
+The welcome screen offers Games and Learning, with a spinning Earth and
+"Learn about the world" underneath. The Earth stays still when your device
+is set to reduce motion.
+
 ## Run it
 
 Open `index.html` directly in a web browser, or start a local server:
