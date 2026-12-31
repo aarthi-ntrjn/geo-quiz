@@ -20,10 +20,13 @@ const statesAndCapitals = [
 
 const questionsPerQuiz = 10;
 const welcomeElement = document.querySelector("#welcome");
+const gamesElement = document.querySelector("#games");
 const learningElement = document.querySelector("#learning");
 const quizElement = document.querySelector("#quiz");
 const resultsElement = document.querySelector("#results");
 const gamesButton = document.querySelector("#games-button");
+const statesCapitalsButton = document.querySelector("#states-capitals-button");
+const practicesButton = document.querySelector("#practices-button");
 const learningButton = document.querySelector("#learning-button");
 const capitalSearch = document.querySelector("#capital-search");
 const capitalList = document.querySelector("#capital-list");
@@ -60,6 +63,7 @@ function startQuiz() {
   score = 0;
 
   welcomeElement.hidden = true;
+  gamesElement.hidden = true;
   learningElement.hidden = true;
   resultsElement.hidden = true;
   quizElement.hidden = false;
@@ -68,10 +72,20 @@ function startQuiz() {
 
 function showHome() {
   welcomeElement.hidden = false;
+  gamesElement.hidden = true;
   learningElement.hidden = true;
   quizElement.hidden = true;
   resultsElement.hidden = true;
   document.querySelector(".brand").scrollIntoView?.({ block: "start" });
+}
+
+function showGames() {
+  welcomeElement.hidden = true;
+  gamesElement.hidden = false;
+  learningElement.hidden = true;
+  quizElement.hidden = true;
+  resultsElement.hidden = true;
+  document.querySelector("#games-title").focus();
 }
 
 function renderLearning(query = "") {
@@ -98,6 +112,7 @@ function renderLearning(query = "") {
 
 function showLearning() {
   welcomeElement.hidden = true;
+  gamesElement.hidden = true;
   learningElement.hidden = false;
   quizElement.hidden = true;
   resultsElement.hidden = true;
@@ -206,7 +221,9 @@ nextButton.addEventListener("click", () => {
 });
 
 restartButton.addEventListener("click", startQuiz);
-gamesButton.addEventListener("click", startQuiz);
+gamesButton.addEventListener("click", showGames);
+statesCapitalsButton.addEventListener("click", startQuiz);
+practicesButton.addEventListener("click", startQuiz);
 learningButton.addEventListener("click", showLearning);
 capitalSearch.addEventListener("input", () => renderLearning(capitalSearch.value));
 document.querySelectorAll("[data-home]").forEach((button) => {

@@ -6,6 +6,10 @@ The welcome screen offers Games and Learning, with a spinning Earth and
 "Learn about the world" underneath. The Earth stays still when your device
 is set to reduce motion.
 
+Games opens a menu with **States and Capitals** and **Practices**. Both
+currently start a 10-question quiz with answer feedback. Use **Back** to
+return to the welcome screen.
+
 ## Run it
 
 Open `index.html` directly in a web browser, or start a local server:
