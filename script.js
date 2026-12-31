@@ -46,6 +46,7 @@ const resultsTitleElement = document.querySelector("#results-title");
 const resultsMessageElement = document.querySelector("#results-message");
 const practiceHint = document.querySelector("#practice-hint");
 const backButton = document.querySelector("#back-button");
+const pageNavigation = document.querySelector(".page-navigation");
 
 let questions = [];
 let questionIndex = 0;
@@ -69,6 +70,7 @@ function hideDragDrop() {
 }
 
 function startQuiz(practice = false) {
+  pageNavigation.hidden = false;
   backButton.disabled = false;
   practiceMode = practice;
   questions = shuffle(statesAndCapitals).slice(0, questionsPerQuiz);
@@ -85,6 +87,7 @@ function startQuiz(practice = false) {
 }
 
 function showHome() {
+  pageNavigation.hidden = true;
   backButton.disabled = true;
   welcomeElement.hidden = false;
   hideDragDrop();
@@ -96,6 +99,7 @@ function showHome() {
 }
 
 function showGames() {
+  pageNavigation.hidden = false;
   backButton.disabled = false;
   welcomeElement.hidden = true;
   hideDragDrop();
@@ -176,6 +180,7 @@ function updateExplanation() {
 }
 
 function showLearning() {
+  pageNavigation.hidden = false;
   backButton.disabled = false;
   welcomeElement.hidden = true;
   hideDragDrop();

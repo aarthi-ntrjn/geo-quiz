@@ -249,6 +249,7 @@ function renderMapCards(container, kind) {
 }
 
 function startDragDrop() {
+  pageNavigation.hidden = false;
   backButton.disabled = false;
   resetDragDrop();
   mapRound = shuffle(statesAndCapitals).slice(0, 5)
