@@ -38,7 +38,7 @@
             <span class="mode-icon learning-icon" aria-hidden="true">L</span>
             <span>
               <strong>Learning</strong>
-              <small>Explore all 50 state capitals</small>
+              <small>Ask about the world, states, and capitals</small>
             </span>
           </button>
         </div>
@@ -77,21 +77,30 @@
         </div>
       </section>
 
-      <section id="learning" class="card learning" aria-live="polite" hidden>
+      <section id="learning" class="card learning" hidden>
         <div class="learning-heading">
           <div>
             <p class="eyebrow">Study mode</p>
-            <h2>State capitals</h2>
+            <h2>Learning</h2>
           </div>
           <button class="back-button" type="button" data-home>
             Back
           </button>
         </div>
-        <label class="search-label" for="capital-search">
-          Search states or capitals
-        </label>
-        <input id="capital-search" class="capital-search" type="search"
-          placeholder="Try Alaska or Juneau" autocomplete="off" />
+        <form id="learning-form">
+          <label class="search-label" for="learning-topic">
+            What would you like to learn about?
+          </label>
+          <p id="learning-hint" class="learning-hint">
+            Try "the world", "states", "capitals", or a U.S. state or capital name.
+          </p>
+          <input id="learning-topic" class="capital-search" type="text"
+            placeholder="Type a topic or question" autocomplete="off"
+            aria-describedby="learning-hint" />
+          <button class="next-button" type="submit">Explain</button>
+        </form>
+        <p id="topic-explanation" class="topic-explanation" role="status" hidden></p>
+        <h3>Explore states and capitals</h3>
         <div id="capital-list" class="capital-list"></div>
       </section>
 

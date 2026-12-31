@@ -10,6 +10,13 @@ Games opens a menu with **States and Capitals** and **Practices**. Both
 currently start a 10-question quiz with answer feedback. Use **Back** to
 return to the welcome screen.
 
+Learning asks **What would you like to learn about?** Type a topic or question
+to see a simple explanation, or press **Explain**. Built-in lessons cover the
+world, states, capitals, continents, oceans, countries, and all 50 U.S. states
+and their capitals. These local lessons do not use an AI service; unsupported
+topics show a message with suggested topics. The full state-capital list is
+still available below the explanation.
+
 ## Run it
 
 Open `index.html` directly in a web browser, or start a local server:

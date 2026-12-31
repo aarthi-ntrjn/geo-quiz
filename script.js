@@ -28,7 +28,9 @@ const gamesButton = document.querySelector("#games-button");
 const statesCapitalsButton = document.querySelector("#states-capitals-button");
 const practicesButton = document.querySelector("#practices-button");
 const learningButton = document.querySelector("#learning-button");
-const capitalSearch = document.querySelector("#capital-search");
+const learningForm = document.querySelector("#learning-form");
+const learningTopic = document.querySelector("#learning-topic");
+const topicExplanation = document.querySelector("#topic-explanation");
 const capitalList = document.querySelector("#capital-list");
 const questionNumberElement = document.querySelector("#question-number");
 const scoreElement = document.querySelector("#score");
@@ -88,14 +90,9 @@ function showGames() {
   document.querySelector("#games-title").focus();
 }
 
-function renderLearning(query = "") {
-  const normalizedQuery = query.trim().toLowerCase();
-  const matches = statesAndCapitals.filter(([state, capital]) =>
-    `${state} ${capital}`.toLowerCase().includes(normalizedQuery)
-  );
-
+function renderLearning() {
   capitalList.replaceChildren();
-  for (const [state, capital] of matches) {
+  for (const [state, capital] of statesAndCapitals) {
     const card = document.createElement("div");
     card.className = "capital-card";
 
@@ -110,15 +107,68 @@ function renderLearning(query = "") {
   }
 }
 
+function explainTopic(topic) {
+  const query = topic.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if (/\bwashington d ?c\b/.test(query)) {
+    return "Washington, D.C., is the capital of the United States. It is where the federal government works. It is a district, not one of the 50 states, and it is different from Washington state, whose capital is Olympia.";
+  }
+  const containsName = (name) => ` ${query} `.includes(` ${name.toLowerCase()} `);
+  const stateMatch = [...statesAndCapitals]
+    .sort(([first], [second]) => second.length - first.length)
+    .find(([state]) => containsName(state));
+
+  if (stateMatch) {
+    const [state, capital] = stateMatch;
+    return `${state} is one of the 50 states in the United States. Its capital is ${capital}. A state capital is the city where the state government works, including the governor and lawmakers.`;
+  }
+
+  const capitalMatch = statesAndCapitals.find(([, capital]) => containsName(capital));
+  if (capitalMatch) {
+    const [state, capital] = capitalMatch;
+    return `${capital} is the capital of ${state}. It is the city where the state government works. A capital is not always the biggest city in a state!`;
+  }
+
+  const explanations = [];
+  if (/\b(world|earth|planet)\b/.test(query)) {
+    explanations.push("The world is our home planet, Earth. It has land and water, with oceans covering most of its surface. People live in countries around the world. We use maps and globes to explore where places are.");
+  }
+  if (/\b(states?|usa)\b/.test(query) || /\bunited states\b/.test(query)) {
+    explanations.push("The United States has 50 states. A state is an area with its own government that is also part of the country. Each state has a capital city. Washington, D.C., is the country's capital, but it is not a state.");
+  }
+  if (/\b(capitals?)\b/.test(query)) {
+    explanations.push("A capital is the city where a state or country's government works. Every U.S. state has a capital, and Washington, D.C., is the capital of the United States. A capital does not have to be the biggest city. For example, Sacramento is California's capital, not Los Angeles.");
+  }
+  if (/\b(continents?)\b/.test(query)) {
+    explanations.push("Continents are Earth's large land areas. A common way to group them is into seven: Africa, Antarctica, Asia, Australia, Europe, North America, and South America. The United States is in North America.");
+  }
+  if (/\b(oceans?)\b/.test(query)) {
+    explanations.push("Oceans are huge areas of salty water. Earth's five named oceans are the Pacific, Atlantic, Indian, Southern, and Arctic. They are connected and cover most of our planet.");
+  }
+  if (/\b(countr(y|ies))\b/.test(query)) {
+    explanations.push("A country is a place with its own government and borders. The United States, Canada, and Mexico are countries. A country can contain smaller areas, such as states or provinces, and usually has a capital city.");
+  }
+
+  return explanations.length > 0
+    ? explanations.join("\n\n")
+    : "I don't have a lesson for that topic yet. Try the world, states, capitals, continents, oceans, countries, or a U.S. state or capital name.";
+}
+
+function updateExplanation() {
+  const topic = learningTopic.value.trim();
+  topicExplanation.hidden = topic.length === 0;
+  topicExplanation.textContent = topic ? explainTopic(topic) : "";
+}
+
 function showLearning() {
   welcomeElement.hidden = true;
   gamesElement.hidden = true;
   learningElement.hidden = false;
   quizElement.hidden = true;
   resultsElement.hidden = true;
-  capitalSearch.value = "";
+  learningTopic.value = "";
+  updateExplanation();
   renderLearning();
-  capitalSearch.focus();
+  learningTopic.focus();
 }
 
 function getChoices(correctCapital) {
@@ -225,7 +275,16 @@ gamesButton.addEventListener("click", showGames);
 statesCapitalsButton.addEventListener("click", startQuiz);
 practicesButton.addEventListener("click", startQuiz);
 learningButton.addEventListener("click", showLearning);
-capitalSearch.addEventListener("input", () => renderLearning(capitalSearch.value));
+learningTopic.addEventListener("input", updateExplanation);
+learningForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  updateExplanation();
+  if (!learningTopic.value.trim()) {
+    topicExplanation.hidden = false;
+    topicExplanation.textContent = "Type a topic first, such as the world, states, or capitals.";
+    learningTopic.focus();
+  }
+});
 document.querySelectorAll("[data-home]").forEach((button) => {
   button.addEventListener("click", showHome);
 });
