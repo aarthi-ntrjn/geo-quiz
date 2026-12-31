@@ -78,7 +78,7 @@ function showHome() {
   learningElement.hidden = true;
   quizElement.hidden = true;
   resultsElement.hidden = true;
-  document.querySelector(".brand").scrollIntoView?.({ block: "start" });
+  welcomeElement.scrollIntoView({ block: "start" });
 }
 
 function showGames() {
