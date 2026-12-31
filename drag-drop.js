@@ -9,6 +9,27 @@ const svgNamespace = "http://www.w3.org/2000/svg";
 
 let mapRound = [];
 let selectedCard = null;
+let cancelActiveMapDrag = null;
+
+function clearMapDrag() {
+  const cancel = cancelActiveMapDrag;
+  cancelActiveMapDrag = null;
+  cancel?.();
+}
+
+function resetDragDrop() {
+  clearMapDrag();
+  mapRound = [];
+  selectedCard = null;
+  stateMap.replaceChildren();
+  mapLocations.replaceChildren();
+  stateCards.replaceChildren();
+  capitalCards.replaceChildren();
+  dragDropProgress.textContent = "Completed: 0 of 5";
+  dragDropFeedback.textContent = "";
+  dragDropFeedback.className = "feedback";
+  dragDropRestart.hidden = true;
+}
 
 function mapFeedback(message, correct = false) {
   dragDropFeedback.textContent = message;
@@ -151,9 +172,22 @@ function renderMapCards(container, kind) {
     let pointerStart = null;
     let preview = null;
     let suppressClick = false;
-    button.addEventListener("click", () => {
-      if (suppressClick) {
+    const cancelDrag = () => {
+      const pointerId = pointerStart?.pointerId;
+      preview?.remove();
+      preview = null;
+      pointerStart = null;
+      if (pointerId !== undefined && button.hasPointerCapture(pointerId)) {
+        button.releasePointerCapture(pointerId);
+      }
+    };
+    button.addEventListener("click", (event) => {
+      if (suppressClick && event.detail !== 0) {
         suppressClick = false;
+        return;
+      }
+      suppressClick = false;
+      if (dragDropElement.hidden) {
         return;
       }
       selectMapCard(button);
@@ -163,13 +197,15 @@ function renderMapCards(container, kind) {
       if (event.button !== 0 || !event.isPrimary) {
         return;
       }
+      clearMapDrag();
       suppressClick = false;
-      pointerStart = { x: event.clientX, y: event.clientY };
+      pointerStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      cancelActiveMapDrag = cancelDrag;
       selectMapCard(button);
       button.setPointerCapture(event.pointerId);
     });
     button.addEventListener("pointermove", (event) => {
-      if (!pointerStart) {
+      if (!pointerStart || pointerStart.pointerId !== event.pointerId) {
         return;
       }
       if (!preview && Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 6) {
@@ -177,7 +213,7 @@ function renderMapCards(container, kind) {
         preview.className = "drag-preview";
         preview.textContent = button.textContent;
         preview.setAttribute("aria-hidden", "true");
-        document.body.append(preview);
+        dragDropElement.append(preview);
       }
       if (preview) {
         preview.style.left = `${Math.max(8, Math.min(event.clientX + 12, window.innerWidth - preview.offsetWidth - 8))}px`;
@@ -185,9 +221,12 @@ function renderMapCards(container, kind) {
       }
     });
     button.addEventListener("pointerup", (event) => {
-      if (preview) {
-        preview.remove();
-        preview = null;
+      if (!pointerStart || pointerStart.pointerId !== event.pointerId) {
+        return;
+      }
+      const wasDragging = Boolean(preview);
+      clearMapDrag();
+      if (wasDragging && !dragDropElement.hidden) {
         suppressClick = true;
         const target = document.elementFromPoint(event.clientX, event.clientY)
           ?.closest("[data-drop-state]");
@@ -197,31 +236,28 @@ function renderMapCards(container, kind) {
           mapFeedback("Drop the card on a state shape or numbered location.");
         }
       }
-      pointerStart = null;
     });
-    button.addEventListener("pointercancel", () => {
-      preview?.remove();
-      preview = null;
-      pointerStart = null;
-    });
+    const cancelInterruptedDrag = (event) => {
+      if (cancelActiveMapDrag === cancelDrag && pointerStart?.pointerId === event.pointerId) {
+        clearMapDrag();
+      }
+    };
+    button.addEventListener("pointercancel", cancelInterruptedDrag);
+    button.addEventListener("lostpointercapture", cancelInterruptedDrag);
     container.append(button);
   }
 }
 
 function startDragDrop() {
+  resetDragDrop();
   mapRound = shuffle(statesAndCapitals).slice(0, 5)
     .map(([state, capital]) => ({ state, capital, stage: 0 }));
-  selectedCard = null;
   welcomeElement.hidden = true;
   gamesElement.hidden = true;
   learningElement.hidden = true;
   quizElement.hidden = true;
   resultsElement.hidden = true;
   dragDropElement.hidden = false;
-  dragDropProgress.textContent = "Completed: 0 of 5";
-  dragDropFeedback.textContent = "";
-  dragDropFeedback.className = "feedback";
-  dragDropRestart.hidden = true;
   renderStateMap();
   renderMapCards(stateCards, "state");
   renderMapCards(capitalCards, "capital");
@@ -231,3 +267,16 @@ function startDragDrop() {
 document.querySelector("#drag-drop-button").addEventListener("click", startDragDrop);
 document.querySelector("#drag-drop-back").addEventListener("click", showGames);
 dragDropRestart.addEventListener("click", startDragDrop);
+dragDropElement.addEventListener("game-exit", resetDragDrop);
+window.addEventListener("blur", clearMapDrag);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    clearMapDrag();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && cancelActiveMapDrag) {
+    event.preventDefault();
+    clearMapDrag();
+  }
+});

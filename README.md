@@ -15,6 +15,10 @@ Games opens a menu with **States and Capitals**, **Practices**, and
 **Drag and Drop**. The first two start a 10-question quiz with answer feedback.
 Use **Back** to return to the welcome screen.
 
+Practices shows a hint below each question's controls: the capital's first
+letter and letter count, excluding spaces. Hints update for every question
+and remain available when replaying Practices; the regular quiz has no hints.
+
 In Drag and Drop, five locations are numbered on a blank U.S. state map.
 Drag a state onto its location, then its capital onto the same location.
 Wrong matches stay available to try again. You can also select a card and
@@ -22,6 +26,10 @@ tap a location, or use Tab and Enter/Space. Complete all five pairs to play
 again. Alaska and Hawaii appear as insets. Map geometry is stored locally
 and adapted from [us-atlas](https://github.com/topojson/us-atlas); see
 [MAP-LICENSE](./MAP-LICENSE).
+
+Leaving Drag and Drop clears its cards and any floating drag preview.
+Press Escape to cancel a drag; interrupted drags also stop when focus or
+pointer capture is lost.
 
 Learning asks **What would you like to learn about?** Type a topic or question
 to see a simple explanation, or press **Explain**. Built-in lessons cover the

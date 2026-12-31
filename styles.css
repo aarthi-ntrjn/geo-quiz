@@ -366,6 +366,16 @@ input {
   color: #a9363a;
 }
 
+.practice-hint {
+  margin: 24px 0 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff4ee;
+  color: #17233b;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .next-button {
   display: block;
   min-width: 170px;

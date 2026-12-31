@@ -44,10 +44,12 @@ const restartButton = document.querySelector("#restart-button");
 const finalScoreElement = document.querySelector("#final-score");
 const resultsTitleElement = document.querySelector("#results-title");
 const resultsMessageElement = document.querySelector("#results-message");
+const practiceHint = document.querySelector("#practice-hint");
 
 let questions = [];
 let questionIndex = 0;
 let score = 0;
+let practiceMode = false;
 
 function shuffle(items) {
   const copy = [...items];
@@ -60,13 +62,19 @@ function shuffle(items) {
   return copy;
 }
 
-function startQuiz() {
+function hideDragDrop() {
+  dragDropElement.hidden = true;
+  dragDropElement.dispatchEvent(new Event("game-exit"));
+}
+
+function startQuiz(practice = false) {
+  practiceMode = practice;
   questions = shuffle(statesAndCapitals).slice(0, questionsPerQuiz);
   questionIndex = 0;
   score = 0;
 
   welcomeElement.hidden = true;
-  dragDropElement.hidden = true;
+  hideDragDrop();
   gamesElement.hidden = true;
   learningElement.hidden = true;
   resultsElement.hidden = true;
@@ -76,7 +84,7 @@ function startQuiz() {
 
 function showHome() {
   welcomeElement.hidden = false;
-  dragDropElement.hidden = true;
+  hideDragDrop();
   gamesElement.hidden = true;
   learningElement.hidden = true;
   quizElement.hidden = true;
@@ -86,7 +94,7 @@ function showHome() {
 
 function showGames() {
   welcomeElement.hidden = true;
-  dragDropElement.hidden = true;
+  hideDragDrop();
   gamesElement.hidden = false;
   learningElement.hidden = true;
   quizElement.hidden = true;
@@ -165,7 +173,7 @@ function updateExplanation() {
 
 function showLearning() {
   welcomeElement.hidden = true;
-  dragDropElement.hidden = true;
+  hideDragDrop();
   gamesElement.hidden = true;
   learningElement.hidden = false;
   quizElement.hidden = true;
@@ -187,6 +195,10 @@ function getChoices(correctCapital) {
 function showQuestion() {
   const [state, capital] = questions[questionIndex];
 
+  practiceHint.hidden = !practiceMode;
+  practiceHint.textContent = practiceMode
+    ? `Hint: The capital starts with ${capital[0]} and has ${capital.replace(/[^a-z]/gi, "").length} letters (not counting spaces).`
+    : "";
   questionNumberElement.textContent =
     `Question ${questionIndex + 1} of ${questionsPerQuiz}`;
   scoreElement.textContent = `Score: ${score}`;
@@ -275,10 +287,10 @@ nextButton.addEventListener("click", () => {
   }
 });
 
-restartButton.addEventListener("click", startQuiz);
+restartButton.addEventListener("click", () => startQuiz(practiceMode));
 gamesButton.addEventListener("click", showGames);
-statesCapitalsButton.addEventListener("click", startQuiz);
-practicesButton.addEventListener("click", startQuiz);
+statesCapitalsButton.addEventListener("click", () => startQuiz());
+practicesButton.addEventListener("click", () => startQuiz(true));
 learningButton.addEventListener("click", showLearning);
 learningTopic.addEventListener("input", updateExplanation);
 learningForm.addEventListener("submit", (event) => {
