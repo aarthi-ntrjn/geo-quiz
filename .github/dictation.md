@@ -8,6 +8,7 @@
 - Make only requested changes and keep existing features working.
 - Test changes in the browser before saying they work.
 - Commit every finished update.
+- After committing, say whether the changes have been pushed to the remote.
 
-This file is a reference. For automatic repository-wide Copilot instructions,
-use `.github/copilot-instructions.md`.
+These instructions are also in `.github/copilot-instructions.md` so Copilot
+can use them automatically.
